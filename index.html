@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Muhammed Rashid — Architect of Systems</title>
+<meta name="description" content="I build things that live between intelligence and interface.">
+
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#0C0C0E">
+<link rel="canonical" href="https://raashxi.online/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammed Rashid — Architect of Systems">
+<meta property="og:description" content="I build things that live between intelligence and interface.">
+<meta property="og:url" content="https://raashxi.online/">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammed Rashid",
+  "jobTitle": "Full-Stack & AI Developer",
+  "url": "https://raashxi.online/",
+  "sameAs": [
+    "https://github.com/raashxi/",
+    "https://www.linkedin.com/in/muhammed-rashid-25884721b/",
+    "https://x.com/x_rassh",
+    "https://www.instagram.com/raasxhi/"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  :root {
+    --bg: #0C0C0E;
+    --text-primary: #E8E8F0;
+    --accent: #7B61FF;
+    --surface: #2A2A3A;
+    --muted: #8A8A9D; /* Contrast ratio fixed for accessibility */
+    
+    --font-heading: 'DM Serif Display', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+    
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html, body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .heading { font-family: var(--font-heading); font-weight: 400; }
+  .mono, .sys-label { font-family: var(--font-mono); text-transform: uppercase; }
+  a { color: inherit; text-decoration: none; outline: none; }
+  button { background: none; border: none; color: inherit; font: inherit; outline: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    html, body { cursor: none; }
+    a, button { cursor: none; }
+  }
+
+  @media not all and (hover: hover) and (pointer: fine) {
+    #cursor { display: none; }
+  }
+
+  /* Focus states for keyboard accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+  
+  .text-link {
+    position: relative; display: inline-block; padding-bottom: 2px;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0% 1px; background-position: right bottom;
+    background-repeat: no-repeat; transition: background-size 0.3s var(--ease-out), background-position 0s 0.3s;
+  }
+  .text-link:hover, .text-link:focus-visible { 
+    background-size: 100% 1px; background-position: left bottom; transition: background-size 0.3s var(--ease-out), background-position 0s; 
+  }
+
+  #cursor {
+    position: fixed; top: 0; left: 0; width: 16px; height: 16px;
+    pointer-events: none; z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    will-change: transform;
+  }
+  #cursor .crosshair {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 45%, var(--accent) 45%, var(--accent) 55%, transparent 55%),
+                linear-gradient(to bottom, transparent 45%, var(--accent) 45%, var(--accent) 55%, transparent 55%);
+    transition: opacity 0.2s;
+  }
+  #cursor .brackets {
+    position: absolute; inset: 0; border-left: 2px solid var(--accent); border-right: 2px solid var(--accent);
+    opacity: 0; transition: opacity 0.2s; width: 24px; left: -4px;
+  }
+  #cursor.is-hover .crosshair { opacity: 0; }
+  #cursor.is-hover .brackets { opacity: 1; }
+
+  #system-tray {
+    position: fixed; top: 0; left: 0; width: 100%; height: 32px;
+    background: var(--bg); border-bottom: 1px solid var(--surface);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 24px; font-family: var(--font-mono); font-size: 11px;
+    color: var(--muted); z-index: 500;
+  }
+  .tray-group { display: flex; gap: 24px; align-items: center; }
+  .tray-item.active { color: var(--accent); }
+  .tray-progress { width: 100px; height: 12px; border: 1px solid var(--surface); position: relative; }
+  .tray-progress-fill { height: 100%; background: var(--muted); width: 0%; }
+  
+  #side-nav {
+    position: fixed; left: 0; top: 32px; bottom: 0; width: 48px;
+    border-right: 1px solid var(--surface); display: flex; align-items: center; justify-content: center;
+    z-index: 400; background: var(--bg);
+  }
+  .nav-list { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .nav-item { 
+    font-family: var(--font-mono); font-size: 10px; color: var(--muted); 
+    letter-spacing: 0.1em; transition: color 0.3s, text-shadow 0.3s; text-transform: uppercase; 
+    writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+  .nav-item.is-active { color: var(--accent); text-shadow: 0 0 12px rgba(123, 97, 255, 0.4); }
+
+  #mobile-nav-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 48px;
+    background: var(--bg); border-top: 1px solid var(--surface);
+    flex-direction: row; justify-content: space-around; align-items: center;
+    z-index: 600; padding: 0 8px;
+  }
+  .mob-nav-btn {
+    font-family: var(--font-mono); font-size: 9px; color: var(--muted);
+    letter-spacing: 0.08em; padding: 8px 4px; transition: color 0.3s; text-transform: uppercase;
+  }
+  .mob-nav-btn.is-active { color: var(--accent); }
+
+  #main-wrapper { padding-left: 48px; padding-top: 32px; overflow-x: hidden; position: relative; }
+  
+  #horizontal-container { display: flex; width: 300vw; height: calc(100vh - 32px); }
+  .panel { width: 100vw; height: 100%; flex-shrink: 0; position: relative; overflow: visible; padding: 48px 48px 48px 64px; display: flex; flex-direction: column; }
+  .panel-footer { position: absolute; bottom: 48px; left: 64px; display: flex; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); transition: color 0.3s; }
+  .panel-footer::before { content: ''; width: 40px; height: 1px; background: var(--accent); }
+  .panel-footer:hover { color: var(--accent); }
+  .mobile-panel-label { display: none; font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 24px; text-transform: uppercase; }
+
+  .p1-grid { display: grid; grid-template-columns: 60% 40%; height: 100%; align-items: center; gap: 48px; }
+  .process-id { color: var(--muted); font-size: 12px; margin-bottom: 24px; display: block; }
+  .title-massive { font-size: clamp(4rem, 8vw, 8rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 24px; text-transform: uppercase; }
+  .human-name { color: var(--text-primary); font-size: 14px; margin-bottom: 48px; display: inline-block; border: 1px solid var(--surface); padding: 4px 12px; }
+  .p1-desc { font-size: 1.25rem; color: var(--muted); max-width: 40ch; margin-bottom: 48px; }
+  .p1-ctas { display: flex; gap: 32px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  
+  .diagram-container { position: relative; width: 100%; aspect-ratio: 1; border: 1px solid var(--surface); display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .diagram-svg { width: 80%; height: 80%; }
+  .diagram-svg path { stroke: var(--surface); stroke-width: 1; fill: none; }
+  .diagram-svg path.active { stroke: var(--accent); stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 4s infinite alternate ease-in-out; }
+  .diagram-svg circle { fill: var(--bg); stroke: var(--surface); stroke-width: 1; }
+  .diagram-svg circle.pulse { fill: var(--accent); animation: node-pulse 2s infinite; }
+  .system-status { margin-top: 24px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .status-dot { width: 4px; height: 4px; background: #27C93F; animation: blink 1s infinite; }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes node-pulse { 0%, 100% { filter: drop-shadow(0 0 2px var(--accent)); } 50% { filter: drop-shadow(0 0 10px var(--accent)); } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .panel-top-bar { font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-bottom: 48px; border-bottom: 1px solid var(--surface); padding-bottom: 16px; }
+  .process-list { display: flex; flex-direction: column; width: 100%; max-width: 1200px; position: relative; overflow: visible; }
+  .process-row {
+    display: grid; grid-template-columns: 60px 2.5fr 3fr 100px 40px 40px; align-items: center;
+    padding: 24px 16px; border-bottom: 1px solid var(--surface);
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    transition: background 0.3s, color 0.3s, border-color 0.3s; position: relative;
+  }
+  .process-row:hover { background: rgba(123, 97, 255, 0.05); color: var(--text-primary); border-bottom-color: rgba(123, 97, 255, 0.3); }
+  .process-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  
+  .process-icon { display: flex; justify-content: center; align-items: center; transition: transform 0.3s, color 0.3s; }
+  .process-row:hover .process-icon { transform: rotate(45deg); color: var(--accent); }
+  .row-github { display: flex; justify-content: center; align-items: center; color: var(--muted); transition: color 0.3s; z-index: 10; }
+  .row-github:hover { color: var(--accent); }
+
+  .preview-card {
+    position: fixed; left: 0; top: 0; 
+    width: 320px; background: var(--surface); border: 1px solid var(--muted); padding: 24px;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease-out); z-index: 10000; pointer-events: none;
+    border-radius: 2px;
+  }
+  .process-row:hover .preview-card { opacity: 1; visibility: visible; }
+  
+  .preview-card h4 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 8px; color: var(--text-primary); }
+  .preview-card p { font-family: var(--font-body); font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .preview-card .view-link { font-family: var(--font-mono); font-size: 10px; color: var(--accent); }
+
+  .matrix-wrapper { display: flex; justify-content: center; align-items: center; height: 100%; width: 100%; }
+  .capability-matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--surface); border: 1px solid var(--surface); width: 100%; max-width: 1200px; }
+  .matrix-cell {
+    background: var(--bg); padding: 32px 24px; position: relative;
+    border: 1px solid transparent; transition: border-color 0.3s; min-height: 180px;
+    display: flex; flex-direction: column; justify-content: center; border-radius: 2px;
+  }
+  .cell-code { position: absolute; top: 16px; left: 16px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); transition: color 0.3s; }
+  .cell-title { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary); margin-bottom: 12px; }
+  .cell-tech { font-family: var(--font-mono); font-size: 10px; color: var(--muted); line-height: 1.6; }
+  .cell-progress { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--accent); width: 0; transition: width 0.6s var(--ease-out); }
+  .matrix-cell:hover { border-color: var(--accent); z-index: 2; }
+  .matrix-cell:hover .cell-code { color: var(--accent); }
+  .matrix-cell:hover .cell-progress { width: 100%; }
+
+  .v-section { padding: 120px 48px; max-width: 1000px; margin: 0 auto; position: relative; }
+  
+  @media (min-width: 768px) {
+    #vertical-sections { padding-left: 0; }
+  }
+
+  .terminal-list { display: flex; flex-direction: column; border-top: 1px solid var(--surface); }
+  .terminal-row {
+    display: grid; grid-template-columns: 40px 2fr 1.5fr 80px; align-items: center;
+    padding: 24px 16px; border-bottom: 1px solid var(--surface);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .terminal-row:hover { background: rgba(123, 97, 255, 0.05); border-bottom-color: rgba(123, 97, 255, 0.3); }
+  .terminal-row.edu-row { grid-template-columns: 120px 2.5fr 80px; }
+  .t-index { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .t-title { font-family: var(--font-heading); font-size: 1.25rem; color: var(--text-primary); }
+  .t-sub { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+  .t-action { font-family: var(--font-mono); font-size: 10px; color: var(--accent); text-align: right; }
+
+  .edu-card {
+    display: grid; grid-template-columns: 1fr 1px 1.6fr; gap: 0;
+    border: 1px solid var(--surface); margin-top: 16px; min-height: 200px;
+  }
+  .edu-card-left { padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; gap: 8px; background: rgba(123, 97, 255, 0.03); }
+  .edu-year-badge { font-family: var(--font-mono); font-size: 10px; color: var(--accent); border: 1px solid rgba(123, 97, 255, 0.3); padding: 4px 8px; display: inline-block; margin-bottom: 16px; width: fit-content; }
+  .edu-degree { font-family: var(--font-heading); font-size: 3rem; color: var(--text-primary); line-height: 1; }
+  .edu-field { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.6; margin-top: 8px; }
+  .edu-card-divider { background: var(--surface); width: 1px; }
+  .edu-card-right { padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+  .edu-spec-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--surface); gap: 16px; }
+  .edu-spec-row:last-child { border-bottom: none; }
+  .edu-spec-label { font-family: var(--font-mono); font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .edu-spec-val { font-family: var(--font-body); font-size: 14px; color: var(--text-primary); }
+  .edu-progress-bar { width: 100%; height: 4px; background: var(--surface); position: relative; }
+  .edu-progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 1.2s var(--ease-out); }
+  .edu-card.in-view .edu-progress-fill { width: 75%; }
+
+  .pull-quote { font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.3; text-align: center; margin: 0 auto 64px; max-width: 20ch; color: var(--text-primary); }
+  .about-body { column-count: 2; column-gap: 48px; font-size: 1rem; color: var(--muted); margin-bottom: 80px; }
+  .signals-box { border-top: 1px solid var(--surface); padding-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .signal-row { display: flex; font-family: var(--font-mono); font-size: 12px; }
+  .signal-label { width: 120px; color: var(--muted); }
+  .signal-dots { flex: 1; border-bottom: 1px dotted var(--surface); margin: 0 16px; transform: translateY(-4px); }
+  .signal-val { color: var(--text-primary); }
+  
+  .contact-header { font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-bottom: 32px; }
+  .contact-title { font-size: clamp(3rem, 6vw, 6rem); line-height: 1.1; margin-bottom: 64px; letter-spacing: -0.02em; }
+  .email-link { display: inline-block; font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent); border-bottom: 1px solid var(--surface); padding-bottom: 8px; }
+  .email-link:hover { border-color: var(--accent); }
+  .social-row { display: flex; gap: 32px; margin-top: 80px; font-family: var(--font-mono); font-size: 12px; }
+  .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text-primary); color: var(--bg); padding: 8px 16px; font-family: var(--font-mono); font-size: 10px; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 1000; border-radius: 2px; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(12, 12, 14, 0.95);
+    z-index: 2000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.4s;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+  
+  .modal-window {
+    width: 95%; max-width: 1100px; height: 90vh; max-height: 90vh;
+    background: var(--bg); border: 1px solid var(--surface);
+    display: flex; flex-direction: column;
+    transform: translateY(20px); transition: transform 0.4s var(--ease-out);
+    border-radius: 2px;
+  }
+  .modal-overlay.active .modal-window { transform: translateY(0); }
+  
+  .modal-titlebar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 24px; border-bottom: 1px solid var(--surface);
+    font-family: var(--font-mono); font-size: 10px; color: var(--muted);
+    background: #121216; flex-shrink: 0; 
+  }
+  .modal-close { color: var(--text-primary); font-size: 16px; }
+  .modal-close:hover { color: var(--accent); }
+  
+  .modal-content {
+    flex: 1; min-height: 0; overflow-y: scroll;
+    -webkit-overflow-scrolling: touch; padding: 48px;
+    overscroll-behavior: contain;
+  }
+  
+  .modal-content::-webkit-scrollbar { width: 4px; }
+  .modal-content::-webkit-scrollbar-track { background: transparent; }
+  .modal-content::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 2px; }
+  .modal-content::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  .modal-hero {
+    width: 100%; height: 180px;
+    background: #0A0A0C; border: 1px solid var(--surface);
+    margin-bottom: 32px; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end; flex-direction: column;
+    justify-content: flex-end; padding: 20px 24px 16px;
+  }
+  
+  .hero-tetris-minimal { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .t-line-container { width: 80%; height: 1px; background: var(--surface); margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: space-between; transform: translateY(-20px); }
+  .t-line { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--surface); }
+  .t-node { width: 6px; height: 6px; background: #121216; border: 1px solid var(--muted); border-radius: 50%; z-index: 2; transition: all 0.3s; animation: t-node-pulse 2.5s infinite; }
+  .t-data-packet { position: absolute; left: 0; top: -1px; width: 40px; height: 3px; background: var(--accent); box-shadow: 0 0 10px var(--accent); z-index: 1; animation: t-packet-flow 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  @keyframes t-packet-flow { 0% { left: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  .n1 { animation-delay: 0.2s; } .n2 { animation-delay: 0.8s; } .n3 { animation-delay: 1.4s; } .n4 { animation-delay: 2.0s; }
+  @keyframes t-node-pulse { 0%, 100% { background: #121216; border-color: var(--muted); box-shadow: none; } 10%, 30% { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px var(--accent); } }
+
+  .hero-ai { width: 100%; height: 100%; display: flex; align-items: center; justify-content: flex-start; padding-left: 24px; }
+  .ai-rings { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; }
+  .ai-ring {
+    position: absolute; width: var(--size); height: var(--size);
+    border: 1px solid rgba(123, 97, 255, 0.3); border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    animation: ring-pulse 2.4s ease-in-out var(--delay) infinite;
+  }
+  @keyframes ring-pulse {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50%       { opacity: 0.8; transform: translate(-50%, -50%) scale(1.08); border-color: rgba(123, 97, 255, 0.7); }
+  }
+  .ai-core {
+    position: absolute; width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    animation: core-blink 1.2s ease-in-out infinite; box-shadow: 0 0 20px var(--accent);
+  }
+  @keyframes core-blink {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px var(--accent); }
+    50%       { opacity: 0.5; box-shadow: 0 0 40px var(--accent); }
+  }
+  .hero-label { position: absolute; bottom: 36px; left: 24px; font-family: var(--font-mono); font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; z-index: 2; }
+  .hero-status-row { position: absolute; bottom: 14px; left: 24px; display: flex; gap: 16px; z-index: 2; }
+  .hero-badge { font-family: var(--font-mono); font-size: 9px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--surface); padding: 3px 8px; }
+
+  .modal-content h3 { font-size: 3rem; margin-bottom: 8px; }
+  
+  .modal-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; margin-top: 48px; }
+  .modal-section-title { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; border-bottom: 1px solid var(--surface); padding-bottom: 8px; }
+  .modal-body-text { color: var(--text-primary); font-size: 1rem; line-height: 1.6; margin-bottom: 32px; font-family: var(--font-body); }
+  
+  .metric-block { margin-bottom: 24px; }
+  .metric-val { font-family: var(--font-heading); font-size: 2.5rem; color: var(--text-primary); line-height: 1; margin-bottom: 4px; }
+  .metric-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+  .demo-area { width: 100%; aspect-ratio: 21/9; border: 1px solid var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); color: var(--muted); margin-top: 48px; background: #0A0A0C; position: relative; overflow: hidden; }
+  .svg-diagram { width: 100%; height: 100%; position: absolute; inset: 0; }
+  .anim-path { stroke-dasharray: 20; animation: dash-flow 1s linear infinite; }
+  @keyframes dash-flow { to { stroke-dashoffset: -40; } }
+
+  .modal-github-btn { 
+    display: inline-flex; align-items: center; margin-top: 48px; 
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); 
+    border: 1px solid var(--surface); padding: 12px 24px; 
+    transition: border-color 0.3s, color 0.3s; 
+  }
+  .modal-github-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Redesigned AI Terminal Widget */
+  .terminal-widget {
+    position: fixed; bottom: 0; right: 32px; width: 360px;
+    background: rgba(12, 12, 14, 0.85); border: 1px solid var(--surface);
+    border-bottom: none; z-index: 1500; font-family: var(--font-mono);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+    transform: translateY(calc(100% - 32px));
+    border-radius: 6px 6px 0 0; backdrop-filter: blur(12px);
+  }
+  /* Pulse effect when collapsed */
+  .terminal-widget:not(.open) { animation: terminal-pulse 3s infinite alternate; }
+  @keyframes terminal-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(123, 97, 255, 0); border-top-color: var(--surface); }
+    100% { box-shadow: 0 -4px 15px -4px rgba(123, 97, 255, 0.15); border-top-color: rgba(123, 97, 255, 0.4); }
+  }
+  .terminal-widget.open { transform: translateY(0); border-top-color: var(--accent); box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, 0.5); }
+  .terminal-widget-header {
+    height: 32px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; border-bottom: 1px solid var(--surface); cursor: pointer;
+    font-size: 10px; color: var(--text-primary); background: rgba(18, 18, 22, 0.9);
+  }
+  .terminal-widget-header:hover { color: var(--accent); }
+  .term-header-left { display: flex; gap: 8px; align-items: center; }
+  .term-badge { background: rgba(123, 97, 255, 0.1); color: var(--accent); padding: 2px 6px; border-radius: 2px; font-size: 8px; letter-spacing: 0.05em; border: 1px solid rgba(123, 97, 255, 0.3); }
+  .term-toggle { color: inherit; cursor: pointer; padding-bottom: 4px; font-weight: bold; }
+  .terminal-widget-body { height: 300px; display: flex; flex-direction: column; padding: 16px; font-size: 11px; }
+  #term-output { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  #term-output::-webkit-scrollbar { width: 4px; }
+  #term-output::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 2px; }
+  .term-line { color: var(--text-primary); line-height: 1.5; word-wrap: break-word; }
+  .term-line.system { color: var(--muted); }
+  .term-line.error { color: #FF5F56; }
+  .term-line.success { color: var(--accent); }
+  .term-input-wrapper { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--surface); padding-top: 12px; }
+  .term-prompt { color: var(--accent); }
+  #term-input { background: transparent; border: none; color: var(--text-primary); font-family: inherit; font-size: 11px; flex: 1; outline: none; }
+
+  #boot-sequence { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; justify-content: center; padding: 10%; font-family: var(--font-mono); font-size: 14px; color: var(--text-primary); transition: opacity 0.8s; }
+  #boot-log { white-space: pre-wrap; line-height: 2; display: flex; flex-direction: column; gap: 8px; }
+  .boot-line { display: flex; align-items: center; min-height: 20px; }
+  .boot-bar-container { display: inline-flex; width: 120px; height: 10px; border: 1px solid var(--surface); margin: 0 12px; }
+  .boot-bar-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.4s var(--ease-out); }
+  .skip-btn { position: absolute; top: 32px; right: 32px; font-size: 10px; color: var(--muted); cursor: pointer !important; }
+  .skip-btn:hover { color: var(--text-primary); }
+
+  #site-footer {
+    border-top: 1px solid var(--surface); padding: 24px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 10px; color: var(--muted);
+    padding-left: calc(48px + 48px);
+  }
+
+  /* Responsive 1024px */
+  @media (max-width: 1024px) {
+    .p1-grid { grid-template-columns: 1fr; }
+    .diagram-container { display: none; }
+    .capability-matrix { grid-template-columns: repeat(2, 1fr); }
+    /* Track mismatch fixed: align to 6 tracks as defined on desktop */
+    .process-row { grid-template-columns: 50px 2.5fr 3fr 100px 40px 40px; }
+    .about-body { column-count: 1; }
+    .modal-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* Responsive 768px */
+  @media (max-width: 768px) {
+    #side-nav { display: none; }
+    #mobile-nav-bar { display: flex; }
+    #main-wrapper { overflow-x: hidden; overflow-y: visible; padding-left: 0; padding-top: 32px; padding-bottom: 64px; }
+    #horizontal-container { flex-direction: column; width: 100vw; height: auto; }
+    
+    .panel { 
+      width: 100vw; height: auto; padding: 24px 20px 24px 20px; 
+      min-height: auto; border-top: 1px solid var(--surface); 
+    }
+    
+    .mobile-panel-label { display: block; }
+    .panel-footer {
+      position: static; display: flex; margin-top: 32px; padding: 16px 0;
+      border-top: 1px solid var(--surface); font-size: 11px; color: var(--accent);
+      width: 100%; justify-content: flex-start;
+      left: auto; bottom: auto;
+    }
+    .panel-footer::before { display: none; }
+    
+    .p1-grid { height: auto; grid-template-columns: 1fr; gap: 32px; }
+    .title-massive { font-size: clamp(3rem, 14vw, 5rem); }
+    .p1-desc { font-size: 1rem; }
+    .panel-top-bar { margin-bottom: 24px; font-size: 9px; }
+    .v-section { padding: 64px 20px; }
+    
+    .pull-quote { font-size: 1.75rem; }
+    .about-body { font-size: 0.95rem; column-count: 1; }
+    .about-body p + p { margin-top: 16px; }
+    .about-body br { display: none; }
+    
+    #system-tray { justify-content: space-between; }
+    .tray-group:first-child { gap: 12px; }
+    .tray-group:nth-child(2) { display: none; }
+    .tray-mobile-status { display: block !important; font-family: var(--font-mono); font-size: 10px; color: var(--accent); }
+
+    .matrix-wrapper { height: auto !important; min-height: unset !important; padding: 16px 0; }
+    .matrix-cell { min-height: 140px; padding: 20px 16px; }
+    
+    .terminal-row { grid-template-columns: 30px 1fr 40px; gap: 8px; }
+    .terminal-row .t-sub { display: none; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-card-divider { width: 100%; height: 1px; }
+    .edu-card-left { padding: 24px 20px; }
+    .edu-card-right { padding: 24px 20px; }
+    .edu-degree { font-size: 2rem; }
+    
+    .demo-area { aspect-ratio: 1 / 1; overflow-x: auto; }
+    .svg-diagram { min-width: 600px; height: auto; }
+    
+    .preview-card { display: none !important; }
+    #vertical-sections { padding-bottom: 48px; }
+
+    .modal-overlay { align-items: flex-end; padding: 0; }
+    .modal-window { 
+      width: 100%; height: 92vh; max-height: 92vh; 
+      border-radius: 0; border-left: none; border-right: none; border-bottom: none;
+      transform: translateY(100%);
+    }
+    .modal-overlay.active .modal-window { transform: translateY(0); }
+    .modal-content { padding: 24px; }
+    .modal-hero { height: 140px; }
+    .modal-grid { grid-template-columns: 1fr; gap: 24px; }
+    .modal-content h3 { font-size: 2rem; }
+    
+    .social-row { margin-top: 32px; }
+    .toast { bottom: 64px; }
+    
+        .terminal-widget { right: 0; width: 100%; bottom: 48px; border-radius: 0; transform: translateY(calc(100% - 32px)); }
+
+            #site-footer {
+      flex-direction: column; gap: 8px; text-align: center;
+      padding: 24px 20px 72px 20px;
+    }
+  }
+
+  /* Responsive 480px */
+  @media (max-width: 480px) {
+    #boot-sequence { padding: 8% 6%; font-size: 11px; }
+    #boot-log { gap: 4px; line-height: 1.8; }
+    .boot-bar-container { width: 80px; }
+    
+    .p1-ctas { flex-direction: column; gap: 16px; }
+  
+    .process-row {
+      display: flex; flex-direction: column; gap: 8px; padding: 20px 16px;
+      border-bottom: 1px solid var(--surface); align-items: flex-start;
+    }
+    .process-row .proc-status { display: none; }
+    .process-row > span:nth-child(3) { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    
+    /* Aligning action elements horizontally on small screens */
+    .row-actions-mobile { display: flex; gap: 16px; align-self: flex-end; margin-top: 8px; }
+    .process-icon { align-self: auto; }
+    .row-github { align-self: auto; width: auto; height: auto; margin-top: 0; }
+    
+    .process-name { font-size: 18px; }
+    
+    .contact-title { font-size: clamp(2rem, 8vw, 3rem); }
+    .social-row { flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+    .capability-matrix { grid-template-columns: 1fr; }
+    .matrix-cell { min-height: 80px; padding: 16px 12px; }
+    .cell-title { font-size: 1.2rem; margin-bottom: 6px; }
+    .cell-tech { font-size: 9px; }
+    
+    .terminal-row { grid-template-columns: 24px 1fr; }
+    .t-action { display: none; }
+    .terminal-widget { bottom: 48px; }
+  }
+
+  #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.28; mix-blend-mode: screen; }
+  .mag-word { display: inline-block; overflow: visible; }
+  .mag-letter { display: inline-block; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), color 0.3s; will-change: transform; }
+  .diagram-svg .signal-trace { fill: none; }
+  .diagram-svg .trace-a { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawTrace 3s ease-in-out 0.2s infinite alternate; }
+  .diagram-svg .trace-b { stroke: rgba(123,97,255,0.5); stroke-width: 0.8; stroke-dasharray: 220; stroke-dashoffset: 220; animation: drawTrace 3.5s ease-in-out 0.8s infinite alternate; }
+  .diagram-svg .trace-c { stroke: rgba(123,97,255,0.3); stroke-width: 0.6; stroke-dasharray: 180; stroke-dashoffset: 180; animation: drawTrace 4s ease-in-out 1.4s infinite alternate; }
+  .diagram-svg .circuit-node { fill: var(--bg); stroke: var(--accent); stroke-width: 1; animation: nodePulse 2s ease-in-out infinite; }
+  .diagram-svg .circuit-source { fill: var(--accent); stroke: none; animation: sourceFlash 2.4s ease-in-out infinite; }
+  @keyframes drawTrace { to { stroke-dashoffset: 0; } }
+  @keyframes nodePulse { 0%,100% { r: 4; opacity:0.6; } 50% { r: 6; opacity:1; filter: drop-shadow(0 0 4px var(--accent)); } }
+  @keyframes sourceFlash { 0%,100% { opacity:1; r:3; } 50% { opacity:0.4; r:5; } }
+  .process-row { overflow: hidden; }
+  .process-row::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(123,97,255,0.06), transparent); pointer-events: none; transition: none; }
+  .process-row:hover::after { animation: scanLine 1.2s ease-in-out forwards; }
+  .process-name { transition: letter-spacing 0.4s var(--ease-out), color 0.3s; }
+  .process-row:hover .process-name { letter-spacing: 0.05em; }
+  @keyframes scanLine { 0% { left: -60%; } 100% { left: 100%; } }
+  .cell-code { transition: color 0.3s, font-size 0.3s, text-shadow 0.3s; }
+  .matrix-cell::before { content: ''; position: absolute; top: 8px; left: 8px; width: 12px; height: 12px; border-top: 1px solid transparent; border-left: 1px solid transparent; transition: border-color 0.3s, width 0.3s, height 0.3s; }
+  .matrix-cell::after { content: ''; position: absolute; bottom: 8px; right: 8px; width: 12px; height: 12px; border-bottom: 1px solid transparent; border-right: 1px solid transparent; transition: border-color 0.3s, width 0.3s, height 0.3s; }
+  .matrix-cell:hover::before, .matrix-cell:hover::after { border-color: var(--accent); width: 16px; height: 16px; }
+  .matrix-cell:hover .cell-code { font-size: 11px; text-shadow: 0 0 16px rgba(123,97,255,0.8); }
+  .matrix-cell:hover .cell-progress { box-shadow: 0 0 8px rgba(123,97,255,0.6); }
+  .email-link { position: relative; overflow: hidden; }
+  .email-link::before { content: ''; position: absolute; inset: 0; background: rgba(123, 97, 255, 0.08); transform: translateX(-101%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+  .email-link:hover::before { transform: translateX(0); }
+  .email-link { z-index: 0; }
+  .email-link::before { z-index: -1; }
+  @keyframes t-packet-flow-reverse { 0% { left: 100%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 0%; opacity: 0; } }
+  .t-data-packet-reverse { position: absolute; right: 0; top: -3px; width: 24px; height: 3px; background: rgba(123,97,255,0.4); box-shadow: 0 0 8px rgba(123,97,255,0.3); z-index: 1; animation: t-packet-flow-reverse 3.5s cubic-bezier(0.4,0,0.2,1) 1.2s infinite; }
+  .modal-hero { position: relative; overflow: hidden; }
+  .hero-scanlines { position: absolute; inset: 0; pointer-events: none; z-index: 3; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px); }
+  .tray-progress-fill { position: relative; }
+  .tray-progress-fill::after { content: ''; position: absolute; top: -1px; right: 0; width: 4px; height: calc(100% + 2px); background: var(--accent); box-shadow: 0 0 6px var(--accent), 0 0 12px rgba(123,97,255,0.4); opacity: 0; transition: opacity 0.2s; }
+  .tray-progress-fill.has-progress::after { opacity: 1; }
+  .term-idle-feed { font-size: 9px; color: rgba(123,97,255,0.5); font-family: var(--font-mono); max-width: 180px; overflow: hidden; white-space: nowrap; opacity: 0; transition: opacity 0.4s; }
+  .terminal-widget:not(.open) .term-idle-feed { opacity: 1; }
+  .terminal-widget.open .term-idle-feed { opacity: 0; }
+
+
+  .hero-minimal-system { animation: diagramDrift 7s ease-in-out infinite alternate; }
+  .hero-minimal-system .drift-path { stroke: rgba(138, 138, 157, 0.55); animation: quietTrace 5s ease-in-out infinite alternate; }
+  .hero-minimal-system .drift-path.alt { animation-delay: 1.4s; }
+  .hero-minimal-system .signal-sweep { stroke: rgba(123,97,255,0.22); stroke-width: 0.7; stroke-dasharray: 14 80; animation: sweepSignal 3.8s linear infinite; }
+  .hero-minimal-system .micro-pulse { animation: microPulse 2.8s ease-in-out infinite; }
+  @keyframes diagramDrift { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(0, -4px, 0); } }
+  @keyframes quietTrace { 0% { stroke-dasharray: 1 140; stroke-dashoffset: 80; opacity: 0.45; } 100% { stroke-dasharray: 90 140; stroke-dashoffset: 0; opacity: 0.9; } }
+  @keyframes sweepSignal { to { stroke-dashoffset: -94; } }
+  @keyframes microPulse { 0%, 100% { fill: var(--bg); stroke: var(--surface); } 50% { fill: rgba(123,97,255,0.35); stroke: var(--accent); filter: drop-shadow(0 0 6px rgba(123,97,255,0.45)); } }
+  .pull-quote { visibility: visible !important; opacity: 1 !important; }
+  .pull-quote span { white-space: normal; }
+  @media (max-width: 768px) { .nav-list { gap: 40px; } }
+
+
+  .terminal-widget { width: 390px; background: linear-gradient(180deg, rgba(18,18,24,0.92), rgba(8,8,12,0.94)); box-shadow: 0 -18px 60px -32px rgba(123,97,255,0.55); }
+  .terminal-widget::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(120deg, transparent 0%, rgba(123,97,255,0.08) 42%, transparent 62%); transform: translateX(-120%); opacity: 0; }
+  .terminal-widget.open::before { animation: fridaySurfaceSweep 3.8s ease-in-out infinite; opacity: 1; }
+  .terminal-widget.open { box-shadow: 0 -24px 80px -30px rgba(123,97,255,0.55), 0 -8px 26px -18px rgba(232,232,240,0.5); }
+  .terminal-widget-header { position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(18,18,22,0.96), rgba(24,22,36,0.92)); }
+  .terminal-widget-header::after { content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: linear-gradient(90deg, transparent, rgba(123,97,255,0.7), transparent); transform: translateX(-100%); }
+  .terminal-widget.open .terminal-widget-header::after { animation: fridayHeaderScan 2.6s linear infinite; }
+  .term-header-left::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent), 0 0 18px rgba(123,97,255,0.5); animation: fridayListen 1.8s ease-in-out infinite; flex: 0 0 auto; }
+  .term-header-left > span:first-child { letter-spacing: 0.08em; }
+  .terminal-widget.open .term-idle-feed { opacity: 1; color: rgba(232,232,240,0.48); }
+  .terminal-widget-body { position: relative; background: radial-gradient(circle at 18% 0%, rgba(123,97,255,0.08), transparent 34%); }
+  .terminal-widget-body::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent, transparent 11px, rgba(123,97,255,0.025) 12px); opacity: 0.7; }
+  #term-output, .term-input-wrapper { position: relative; z-index: 1; }
+  .term-line { border-left: 1px solid transparent; padding-left: 7px; }
+  .term-line.system { color: rgba(138,138,157,0.92); border-left-color: rgba(123,97,255,0.16); }
+  .term-line.success { color: var(--text-primary); border-left-color: var(--accent); text-shadow: 0 0 18px rgba(123,97,255,0.25); }
+  .term-input-wrapper { background: rgba(123,97,255,0.035); margin: 0 -4px -4px; padding: 12px 8px 4px; }
+  #term-input::placeholder { color: rgba(138,138,157,0.55); }
+  @keyframes fridaySurfaceSweep { 0%, 28% { transform: translateX(-120%); } 58%, 100% { transform: translateX(120%); } }
+  @keyframes fridayHeaderScan { to { transform: translateX(100%); } }
+  @keyframes fridayListen { 0%,100% { transform: scale(1); opacity: 0.65; } 50% { transform: scale(1.5); opacity: 1; } }
+
+</style>
+</head>
+<body>
+
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+<div id="cursor"><div class="crosshair"></div><div class="brackets"></div></div>
+
+<div id="boot-sequence">
+  <button class="skip-btn" onclick="endBoot()" aria-label="Skip Boot Sequence">[ SKIP BOOT ]</button>
+  <div id="boot-log"></div>
+</div>
+
+<header id="system-tray">
+  <div class="tray-group">
+    <span>[MR_OS v2.4.1]</span>
+    <span class="tray-mobile-status" style="display:none;">[ACTIVE]</span>
+  </div>
+  <div class="tray-group">
+    <span class="active">[PROCESS: ACTIVE]</span>
+    <div class="tray-progress"><div class="tray-progress-fill" id="scroll-fill"></div></div>
+    <span id="live-clock">00:00:00</span>
+  </div>
+</header>
+
+<nav id="side-nav">
+  <div class="nav-list">
+    <button class="nav-item is-active" data-index="0" onclick="scrollToPanel(0)">IDENTITY</button>
+    <button class="nav-item" data-index="1" onclick="scrollToPanel(1)">WORK</button>
+    <button class="nav-item" data-index="2" onclick="scrollToPanel(2)">CAPABILITIES</button>
+    <button class="nav-item" data-target="section-certs" onclick="scrollToSection('#section-certs')">CREDENTIALS</button>
+    <button class="nav-item" data-target="section-about" onclick="scrollToSection('#section-about')">ABOUT</button>
+    <button class="nav-item" data-target="section-contact" onclick="scrollToSection('#section-contact')">CONTACT</button>
+    <button class="nav-item" onclick="openFridayTerminal()">FRIDAY</button>
+  </div>
+</nav>
+
+<nav id="mobile-nav-bar">
+  <button onclick="scrollToPanel(0)" class="mob-nav-btn is-active" data-mob="0">IDENTITY</button>
+  <button onclick="scrollToPanel(1)" class="mob-nav-btn" data-mob="1">WORK</button>
+  <button onclick="scrollToPanel(2)" class="mob-nav-btn" data-mob="2">SKILLS</button>
+  <button onclick="scrollToSection('#section-certs')" class="mob-nav-btn" data-mob="section-certs">CREDS</button>
+  <button onclick="scrollToSection('#section-contact')" class="mob-nav-btn" data-mob="section-contact">CONTACT</button>
+  <button onclick="openFridayTerminal()" class="mob-nav-btn">FRIDAY</button>
+</nav>
+
+<main id="main-wrapper">
+  
+  <div id="horizontal-container">
+    
+    <section class="panel" id="panel-01">
+      <div class="mobile-panel-label">[PANEL 01: IDENTITY]</div>
+      <div class="p1-grid">
+        <div>
+          <span class="process-id">PROCESS_ID: MUHAMMED_RASHID</span>
+          <h1 class="title-massive"><span class="mag-word"><span class="mag-letter">A</span><span class="mag-letter">r</span><span class="mag-letter">c</span><span class="mag-letter">h</span><span class="mag-letter">i</span><span class="mag-letter">t</span><span class="mag-letter">e</span><span class="mag-letter">c</span><span class="mag-letter">t</span></span><br><span class="mag-word"><span class="mag-letter">O</span><span class="mag-letter">f</span></span> <span class="mag-word"><span class="mag-letter">S</span><span class="mag-letter">y</span><span class="mag-letter">s</span><span class="mag-letter">t</span><span class="mag-letter">e</span><span class="mag-letter">m</span><span class="mag-letter">s</span></span></h1>
+          <div class="human-name mono decode-text">human_name: Muhammed Rashid</div>
+          <p class="p1-desc">I build things that live between intelligence and interface.</p>
+          <div class="p1-ctas">
+            <button onclick="scrollToPanel(1)" class="text-link">→ explore my work</button>
+            <button onclick="scrollToSection('#section-contact')" class="text-link">→ open channel</button>
+          </div>
+        </div>
+        <div>
+          <div class="diagram-container">
+            <svg class="diagram-svg hero-minimal-system" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M 20,50 L 40,50 L 50,30 L 70,30" class="active" />
+              <path d="M 20,50 L 40,50 L 50,70 L 80,70" class="drift-path" />
+              <path d="M 70,30 L 80,30 L 80,70" class="drift-path alt" />
+              <path d="M 18,50 L 82,50" class="signal-sweep" />
+              <circle cx="20" cy="50" r="2" class="pulse" />
+              <circle cx="40" cy="50" r="2" />
+              <circle cx="50" cy="30" r="2" class="micro-pulse" />
+              <circle cx="70" cy="30" r="2" />
+              <circle cx="50" cy="70" r="2" class="micro-pulse" />
+              <circle cx="80" cy="70" r="2" class="pulse" />
+            </svg>
+            <div class="system-status">
+              <div class="status-dot"></div> [live system: nominal]
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="panel-footer" onclick="scrollToPanel(1)">PANEL 01 / 03 ⟶</button>
+    </section>
+
+    <section class="panel" id="panel-02">
+      <div class="mobile-panel-label">[PANEL 02: WORK]</div>
+      <div class="panel-top-bar">ACTIVE_PROCESSES:</div>
+      <div class="matrix-wrapper">
+        <div class="process-list">
+          
+          <div class="process-row" onclick="openModal('tetris')" tabindex="0" role="button">
+            <span>[01]</span>
+            <span class="process-name decode-text">Tetris</span>
+            <span>Python · FastAPI · Redis · Docker · ML</span>
+            <span class="proc-status">PRODUCTION</span>
+            <span class="process-icon">↗</span>
+            <a href="https://github.com/raashxi/tetris-trading-system" target="_blank" rel="noopener" class="row-github" onclick="event.stopPropagation()" aria-label="View Tetris on GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </a>
+            <div class="preview-card">
+              <h4>Tetris</h4>
+              <p>Autonomous AI-driven trading system for NSE India combining ML ensembles, rule-based strategies, microstructure filters, and institutional-grade risk controls for 50 Nifty stocks.</p>
+              <span class="view-link">VIEW CASE ↗</span>
+            </div>
+          </div>
+
+          <div class="process-row" onclick="openModal('friday')" tabindex="0" role="button">
+            <span>[02]</span>
+            <span class="process-name decode-text">Friday</span>
+            <span>Mistral-7B · Whisper.cpp · Coqui TTS · ChromaDB</span>
+            <span class="proc-status">ACTIVE</span>
+            <span class="process-icon">↗</span>
+            <a href="https://github.com/raashxi/Friday" target="_blank" rel="noopener" class="row-github" onclick="event.stopPropagation()" aria-label="View Friday on GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </a>
+            <div class="preview-card">
+              <h4>Friday</h4>
+              <p>Fully local, privacy-first AI assistant: Whisper.cpp transcribes voice, Ollama runs Mistral-7B, Coqui TTS speaks back in a cloned FRIDAY voice, and ChromaDB stores memory.</p>
+              <span class="view-link">VIEW CASE ↗</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <button class="panel-footer" onclick="scrollToPanel(2)">PANEL 02 / 03 ⟶</button>
+    </section>
+
+    <section class="panel" id="panel-03">
+      <div class="mobile-panel-label">[PANEL 03: CAPABILITIES]</div>
+      <div class="panel-top-bar">SKILLS_MATRIX:</div>
+      <div class="matrix-wrapper">
+        <div class="capability-matrix">
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Full-Stack')">
+            <span class="cell-code">FS</span>
+            <h3 class="cell-title">Full-Stack</h3>
+            <p class="cell-tech">React, Next.js, Node.js, FastAPI, Django</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'AI / ML')">
+            <span class="cell-code">AI</span>
+            <h3 class="cell-title">AI / ML</h3>
+            <p class="cell-tech">GPT-4o, LangChain, RAG, Whisper, PyTorch</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Databases')">
+            <span class="cell-code">DB</span>
+            <h3 class="cell-title">Databases</h3>
+            <p class="cell-tech">PostgreSQL, MongoDB, Redis, Supabase, Pinecone</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'DevOps')">
+            <span class="cell-code">DE</span>
+            <h3 class="cell-title">DevOps</h3>
+            <p class="cell-tech">Docker, AWS, Vercel, GitHub Actions, Linux</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Blockchain')">
+            <span class="cell-code">BC</span>
+            <h3 class="cell-title">Blockchain</h3>
+            <p class="cell-tech">Solidity, Hardhat, ethers.js, Web3.py</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Data Systems')">
+            <span class="cell-code">DS</span>
+            <h3 class="cell-title">Data Systems</h3>
+            <p class="cell-tech">WebSocket, REST APIs, GraphQL, Celery</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Real-Time')">
+            <span class="cell-code">RT</span>
+            <h3 class="cell-title">Real-Time</h3>
+            <p class="cell-tech">Socket.io, Kafka, Redis Pub/Sub, MQTT</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Finance Tech')">
+            <span class="cell-code">FN</span>
+            <h3 class="cell-title">Finance Tech</h3>
+            <p class="cell-tech">Trading systems, OHLCV pipelines, MT5 integration</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Interface')">
+            <span class="cell-code">UX</span>
+            <h3 class="cell-title">Interface</h3>
+            <p class="cell-tech">Tailwind, GSAP, Framer Motion, Three.js, CSS animations</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Creative')">
+            <span class="cell-code">CR</span>
+            <h3 class="cell-title">Creative</h3>
+            <p class="cell-tech">Procedural SVG, Canvas API, Shader basics</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Security')">
+            <span class="cell-code">SE</span>
+            <h3 class="cell-title">Security</h3>
+            <p class="cell-tech">JWT, OAuth2, rate limiting, API hardening</p>
+            <div class="cell-progress"></div>
+          </div>
+          <div class="matrix-cell" onmouseenter="expandCode(this, 'Other')">
+            <span class="cell-code">OT</span>
+            <h3 class="cell-title">Other</h3>
+            <p class="cell-tech">Git, Agile, Technical writing, API design</p>
+            <div class="cell-progress"></div>
+          </div>
+        </div>
+      </div>
+      <button class="panel-footer" onclick="scrollToSection('#section-certs')">PANEL 03 / 03 · SCROLL DOWN ↓</button>
+    </section>
+
+  </div>
+
+  <div id="vertical-sections">
+
+    <section class="v-section gs-reveal" id="section-certs">
+      <div class="panel-top-bar" style="border:none; margin-bottom: 24px;">VERIFIED_CREDENTIALS:</div>
+      <div class="terminal-list">
+        <a href="https://www.coursera.org/account/accomplishments/professional-cert/UUOQBQ64O6CS" target="_blank" class="terminal-row">
+          <span class="t-index">[01]</span>
+          <span class="t-title">IBM DevOps and Software Engineering</span>
+          <span class="t-sub">IBM · Coursera · 2023</span>
+          <span class="t-action">VERIFY ↗</span>
+        </a>
+        <a href="https://www.coursera.org/account/accomplishments/verify/Y747YFL426E9" target="_blank" class="terminal-row">
+          <span class="t-index">[02]</span>
+          <span class="t-title">The Bits and Bytes of Computer Networking</span>
+          <span class="t-sub">Google · Coursera</span>
+          <span class="t-action">VERIFY ↗</span>
+        </a>
+        <a href="https://media.geeksforgeeks.org/courses/certificates/8426ce612853a3ab4eaa43c40d4d7745.pdf" target="_blank" class="terminal-row">
+          <span class="t-index">[03]</span>
+          <span class="t-title">Data Structures and Algorithms</span>
+          <span class="t-sub">GeeksforGeeks</span>
+          <span class="t-action">VERIFY ↗</span>
+        </a>
+        <a href="https://coursera.org/verify/8H2M6652JS4T" target="_blank" class="terminal-row">
+          <span class="t-index">[04]</span>
+          <span class="t-title">Software Development Processes and Methodologies</span>
+          <span class="t-sub">University of Minnesota · Coursera</span>
+          <span class="t-action">VERIFY ↗</span>
+        </a>
+      </div>
+
+      <div class="panel-top-bar" style="border:none; margin-top: 80px; margin-bottom: 32px;">EDUCATION:</div>
+      <div class="edu-card">
+        <div class="edu-card-left">
+          <div class="edu-year-badge">[2022 — 2026]</div>
+          <div class="edu-degree">B.Tech</div>
+          <div class="edu-field">Computer Science &<br>Engineering</div>
+        </div>
+        <div class="edu-card-divider"></div>
+        <div class="edu-card-right">
+          <div class="edu-spec-row">
+            <span class="edu-spec-label">INSTITUTION</span>
+            <span class="edu-spec-val">Lovely Professional University</span>
+          </div>
+          <div class="edu-spec-row">
+            <span class="edu-spec-label">SPEC_01</span>
+            <span class="edu-spec-val">Machine Learning</span>
+          </div>
+          <div class="edu-spec-row">
+            <span class="edu-spec-label">SPEC_02</span>
+            <span class="edu-spec-val">DevOps Engineering</span>
+          </div>
+          <div class="edu-spec-row">
+            <span class="edu-spec-label">STATUS</span>
+            <span class="edu-spec-val" style="color: var(--accent);">IN_PROGRESS → 2026</span>
+          </div>
+          <div class="edu-spec-row">
+            <span class="edu-spec-label">GPA_TRACK</span>
+            <div class="edu-progress-bar"><div class="edu-progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section gs-reveal" id="section-about">
+      <h2 class="pull-quote">"I treat software like architecture — load-bearing systems first, ornamentation second."</h2>
+      <div class="about-body">
+        <p>I build systems where robust engineering meets intelligent automation. My focus is on creating reliable, scalable backends capable of handling complex data pipelines with minimal latency.</p>
+        <p>Rather than chasing fragile trends, I design resilient architectures that minimize technical debt. Whether deploying concurrent market execution platforms or bridging large language models directly to edge environments, I ensure that logic, security, and performance remain the non-negotiable foundations of the build.</p>
+      </div>
+      <div class="signals-box">
+        <div class="signal-row"><span class="signal-label">STATUS</span><span class="signal-dots"></span><span class="signal-val">Open to new builds</span></div>
+        <div class="signal-row"><span class="signal-label">APPROACH</span><span class="signal-dots"></span><span class="signal-val">Architecture-first</span></div>
+        <div class="signal-row"><span class="signal-label">TIMEZONE</span><span class="signal-dots"></span><span class="signal-val" id="live-tz">Asia/Kolkata</span></div>
+      </div>
+    </section>
+
+    <section class="v-section gs-reveal" id="section-contact">
+      <div class="contact-header decode-text">OPEN_CHANNEL:</div>
+      <h2 class="contact-title">Let's build something<br>that doesn't exist yet.</h2>
+      
+      <button class="email-link decode-text" onclick="copyEmail()">atrashid63@gmail.com</button>
+      
+      <div class="social-row">
+        <a href="https://github.com/raashxi/" target="_blank" class="text-link">↗ GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammed-rashid-25884721b/" target="_blank" class="text-link">↗ LinkedIn</a>
+        <a href="https://x.com/x_rassh" target="_blank" class="text-link">↗ X</a>
+        <a href="https://www.instagram.com/raasxhi/" target="_blank" class="text-link">↗ Instagram</a>
+        <a href="https://drive.google.com/file/d/1v0Hw0EGtG48-a0j1staHu9ezKaoJfuBp/view" target="_blank" class="text-link">↗ CV</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer id="site-footer">
+  <span id="footer-uptime-display">[MR_OS v2.4.1 · UP: 00:00:00]</span>
+  <span>© <span id="footer-year"></span> MUHAMMED_RASHID · ALL_PROCESSES_RESERVED</span>
+  <span>BUILT_WITHOUT_TEMPLATES</span>
+</footer>
+
+<div id="ai-terminal-widget" class="terminal-widget">
+  <div class="terminal-widget-header" onclick="toggleTerminal()" tabindex="0" role="button" aria-label="Toggle AI Terminal">
+    <div class="term-header-left">
+      <span>[ FRIDAY_TERMINAL v1.0 ]</span>
+      <span id="term-idle-feed" class="term-idle-feed"></span>
+    </div>
+    <button class="term-toggle" aria-label="Close Terminal">_</button>
+  </div>
+  <div class="terminal-widget-body" id="term-body">
+    <div id="term-output" data-lenis-prevent="true">
+      </div>
+    <div class="term-input-wrapper">
+      <span class="term-prompt">❯</span>
+      <input type="text" id="term-input" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="ask Friday to route you" />
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="process-modal" onclick="closeModal(event)">
+  <div class="modal-window">
+    <div class="modal-titlebar">
+      <span id="modal-process-id">[PROCESS_DETAIL]</span>
+      <button class="modal-close" onclick="closeModal(event, true)" aria-label="Close Modal">[×]</button>
+    </div>
+    <div class="modal-content" data-lenis-prevent="true">
+      <div class="modal-hero" id="modal-hero-area">
+      </div>
+      <h3 id="modal-title" class="heading">TITLE</h3>
+      <div class="mono" style="color:var(--accent); font-size: 12px;" id="modal-tech">TECH</div>
+      <div id="modal-tags" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; margin-bottom:0;"></div>
+      
+      <div class="modal-grid">
+        <div class="modal-left">
+          <div class="modal-section-title">ARCHITECTURE</div>
+          <p class="modal-body-text" id="modal-arch">...</p>
+          <div id="modal-timeline" style="margin-top: 24px; display:flex; flex-direction:column; gap:0;"></div>
+          
+          <div class="modal-section-title" style="margin-top: 32px;">PROBLEM SOLVED</div>
+          <p class="modal-body-text" id="modal-prob">...</p>
+        </div>
+        <div class="modal-right">
+          <div class="modal-section-title">METRICS</div>
+          <div id="modal-metrics">
+            </div>
+        </div>
+      </div>
+
+      <div class="modal-section-title" style="margin-top: 24px;">SYSTEM VISUALIZATION</div>
+      <div class="demo-area" id="modal-svg-container">
+        </div>
+
+      <a id="modal-github" href="#" target="_blank" rel="noopener" class="modal-github-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:8px; flex-shrink:0;">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        VIEW ON GITHUB ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="copy-toast">COPIED TO CLIPBOARD</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+
+<script>
+  let lastFocus = null;
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // 1. Boot Sequence Logic
+  const bootLog = document.getElementById('boot-log');
+  const bootSeq = document.getElementById('boot-sequence');
+  const bootSteps = [
+    { text: "MR_OS initializing...", type: "text" },
+    { label: "loading: identity.json ", type: "bar" },
+    { label: "loading: projects.db ", type: "bar" },
+    { label: "loading: skills.map ", type: "bar" },
+    { text: "mounting: consciousness... done", type: "text" },
+    { text: "welcome, visitor.", type: "text" }
+  ];
+
+  function endBoot() {
+    sessionStorage.setItem('booted', 'true');
+    if (typeof gsap !== 'undefined') {
+      gsap.to(bootSeq, { opacity: 0, duration: 0.8, onComplete: () => { bootSeq.style.display = 'none'; } });
+    } else {
+      bootSeq.style.transition = 'opacity 0.8s';
+      bootSeq.style.opacity = '0';
+      setTimeout(() => { bootSeq.style.display = 'none'; }, 800);
+    }
+  }
+
+  if (sessionStorage.getItem('booted')) {
+    bootSeq.style.display = 'none';
+  } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    endBoot();
+  } else {
+    let currentStep = 0;
+    
+    function processStep() {
+      if(currentStep >= bootSteps.length) {
+        setTimeout(endBoot, 800);
+        return;
+      }
+      
+      const step = bootSteps[currentStep];
+      const lineDiv = document.createElement('div');
+      lineDiv.className = 'boot-line';
+      bootLog.appendChild(lineDiv);
+      
+      let charIdx = 0;
+      const textToType = step.type === 'text' ? step.text : step.label;
+      
+      const typeInterval = setInterval(() => {
+        lineDiv.appendChild(document.createTextNode(textToType[charIdx]));
+        charIdx++;
+        
+        if(charIdx >= textToType.length) {
+          clearInterval(typeInterval);
+          
+          if(step.type === 'bar') {
+            const barCont = document.createElement('div');
+            barCont.className = 'boot-bar-container';
+            const barFill = document.createElement('div');
+            barFill.className = 'boot-bar-fill';
+            barCont.appendChild(barFill);
+            lineDiv.appendChild(barCont);
+            
+            setTimeout(() => {
+              barFill.style.width = '100%';
+            }, 50);
+            
+            setTimeout(() => {
+              lineDiv.appendChild(document.createTextNode(" OK"));
+              currentStep++;
+              setTimeout(processStep, 200);
+            }, 450);
+          } else {
+            currentStep++;
+            setTimeout(processStep, 200);
+          }
+        }
+      }, 15);
+    }
+    setTimeout(processStep, 500);
+  }
+
+  // 2. Custom Cursor
+  const cursor = document.getElementById('cursor');
+  let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+  
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+    gsap.ticker.add(() => {
+      cursorX += (mouseX - cursorX) * 0.2;
+      cursorY += (mouseY - cursorY) * 0.2;
+      cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+    });
+    
+    document.querySelectorAll('a, button, .process-row, .matrix-cell, .terminal-row, .row-github, .terminal-widget-header').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('is-hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
+    });
+  }
+
+  // Hover Preview Card logic fixed to follow cursor and clamp in viewport
+
+    document.querySelectorAll('.process-row').forEach(row => {
+    const preview = row.querySelector('.preview-card');
+    if(!preview) return;
+    row.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const previewWidth = 320; 
+      const previewHeight = preview.offsetHeight || 160;
+      
+      let left = x + 20; 
+      let top = y - (previewHeight / 2);
+      
+      if (left + previewWidth > window.innerWidth) left = x - previewWidth - 20;
+      if (top < 10) top = 10;
+      if (top + previewHeight > window.innerHeight) top = window.innerHeight - previewHeight - 10;
+      
+      preview.style.left = `${left}px`;
+      preview.style.top = `${top}px`;
+    });
+  });
+
+  // Live Clock & Live Timezone
+  const sessionStart = Date.now();
+  function updateClocks() {
+    const d = new Date();
+    document.getElementById('live-clock').textContent = d.toTimeString().split(' ')[0];
+    
+    const tzStr = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute:'2-digit', second:'2-digit' });
+    const tzEl = document.getElementById('live-tz');
+    if(tzEl) tzEl.textContent = `Asia/Kolkata (${tzStr})`;
+
+    const elapsed = Math.floor((Date.now() - sessionStart) / 1000);
+    const hh = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+    const mm = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+    const ss = String(elapsed % 60).padStart(2, '0');
+    const uptimeText = `[MR_OS v2.4.1 · UP: ${hh}:${mm}:${ss}]`;
+    const footerUptimeDisplay = document.getElementById('footer-uptime-display');
+    if(footerUptimeDisplay) footerUptimeDisplay.textContent = uptimeText;
+  }
+  setInterval(updateClocks, 1000);
+  updateClocks();
+
+  // Matrix Text Decode 
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+  document.querySelectorAll('.decode-text').forEach(el => {
+    const original = el.innerText;
+    el.addEventListener('mouseenter', () => {
+      let iter = 0;
+      clearInterval(el.interval);
+      el.interval = setInterval(() => {
+        el.innerText = original.split('').map((char, index) => {
+          if(index < iter) return original[index];
+          return chars[Math.floor(Math.random() * chars.length)];
+        }).join('');
+        if(iter >= original.length) {
+          clearInterval(el.interval);
+          el.innerText = original;
+        }
+        iter += 1/3;
+      }, 30);
+    });
+    el.addEventListener('mouseleave', () => {
+      clearInterval(el.interval);
+      el.innerText = original;
+    });
+  });
+
+  // Capability Matrix Expand Code
+  function expandCode(cell, fullName) {
+    const codeSpan = cell.querySelector('.cell-code');
+    const originalCode = codeSpan.dataset.orig || codeSpan.innerText;
+    if(!codeSpan.dataset.orig) codeSpan.dataset.orig = originalCode;
+    
+    let iter = 0;
+    clearInterval(codeSpan.interval);
+    codeSpan.interval = setInterval(() => {
+      codeSpan.innerText = fullName.split('').map((char, i) => {
+        if(i < iter) return fullName[i];
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      if(iter >= fullName.length) clearInterval(codeSpan.interval);
+      iter += 1/2;
+    }, 20);
+
+    cell.addEventListener('mouseleave', () => {
+      clearInterval(codeSpan.interval);
+      codeSpan.innerText = originalCode;
+    }, {once: true});
+  }
+
+  // GSAP Layout & Scroll Management
+  gsap.registerPlugin(ScrollTrigger);
+
+  const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  const isDesktop = window.innerWidth >= 768;
+  const panels = gsap.utils.toArray('.panel');
+  let hScrollTween = null;
+
+  if (isDesktop) {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hScrollTween = gsap.to(panels, {
+        xPercent: -100 * (panels.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#horizontal-container",
+          pin: true,
+          scrub: 1,
+          snap: false,
+          end: () => "+=" + document.querySelector("#horizontal-container").offsetWidth
+        }
+      });
+
+      panels.forEach((panel, i) => {
+        ScrollTrigger.create({
+          trigger: panel,
+          containerAnimation: hScrollTween,
+          start: "left center",
+          end: "right center",
+          onToggle: self => {
+            if(self.isActive) {
+              updateNav(i);
+              updateMobNav(i);
+            }
+          }
+        });
+      });
+    } else {
+      const hc = document.getElementById('horizontal-container');
+      hc.style.flexDirection = 'column';
+      hc.style.width = '100vw';
+      hc.style.height = 'auto';
+      panels.forEach(p => {
+        p.style.width = '100vw';
+        p.style.height = 'auto';
+        p.style.minHeight = '100vh';
+      });
+      panels.forEach((panel, i) => {
+        ScrollTrigger.create({
+          trigger: panel,
+          start: "top center",
+          end: "bottom center",
+          onToggle: self => {
+            if(self.isActive) {
+              updateNav(i);
+              updateMobNav(i);
+            }
+          }
+        });
+      });
+    }
+  }
+
+  gsap.utils.toArray('.gs-reveal').forEach((elem) => {
+    const children = Array.from(elem.children).filter(child => !child.classList.contains('pull-quote'));
+    gsap.fromTo(children,
+      { autoAlpha: 0, y: 32 },
+      {
+        autoAlpha: 1, y: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: elem, start: "top 78%" }
+      }
+    );
+  });
+  
+  gsap.utils.toArray('.v-section').forEach((elem) => {
+    ScrollTrigger.create({
+      trigger: elem, start: "top 60%", end: "bottom 40%",
+      onEnter: () => setActiveNavByTarget(elem.id),
+      onEnterBack: () => setActiveNavByTarget(elem.id),
+    });
+  });
+
+  const eduCard = document.querySelector('.edu-card');
+  if (eduCard) {
+    ScrollTrigger.create({
+      trigger: eduCard,
+      start: 'top 80%',
+      onEnter: () => eduCard.classList.add('in-view')
+    });
+  }
+
+  function updateProgress() {
+    const scrollPx = window.scrollY;
+    const winHeightPx = document.documentElement.scrollHeight - window.innerHeight;
+    let progress = winHeightPx > 0 ? (scrollPx / winHeightPx) * 100 : 0;
+    const scrollFill = document.getElementById('scroll-fill');
+    const clampedProgress = Math.min(100, Math.max(0, progress));
+    scrollFill.style.width = clampedProgress + '%';
+    scrollFill.classList.toggle('has-progress', clampedProgress > 2);
+  }
+
+  if (hScrollTween) {
+    ScrollTrigger.addEventListener('scrollStart', updateProgress);
+    ScrollTrigger.addEventListener('scrollEnd', updateProgress);
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  const navItems = document.querySelectorAll('.nav-item');
+  const mobNavItems = document.querySelectorAll('.mob-nav-btn');
+
+  function updateNav(index) {
+    navItems.forEach(n => n.classList.remove('is-active'));
+    const target = document.querySelector(`.nav-item[data-index="${index}"]`);
+    if(target) target.classList.add('is-active');
+  }
+
+  function updateMobNav(index) {
+      mobNavItems.forEach(n => n.classList.remove('is-active'));
+      const target = document.querySelector(`.mob-nav-btn[data-mob="${index}"]`);
+      if(target) target.classList.add('is-active');
+  }
+
+  function setActiveNavByTarget(id) {
+    navItems.forEach(n => n.classList.remove('is-active'));
+    mobNavItems.forEach(n => n.classList.remove('is-active'));
+    
+    const match = document.querySelector(`.nav-item[data-target="${id}"]`);
+    if(match) match.classList.add('is-active');
+    
+    const mobMatch = document.querySelector(`.mob-nav-btn[data-mob="${id}"]`);
+    if(mobMatch) mobMatch.classList.add('is-active');
+  }
+
+  window.scrollToPanel = function(index) {
+    if (isDesktop && hScrollTween) {
+      const st = hScrollTween.scrollTrigger;
+      const totalScroll = st.end - st.start;
+      const targetPos = st.start + (totalScroll * (index / (panels.length - 1)));
+      lenis.scrollTo(targetPos);
+    } else {
+      const panelTop = panels[index].getBoundingClientRect().top + window.scrollY - 32;
+      lenis.scrollTo(panelTop);
+    }
+  };
+
+  window.scrollToSection = function(id) {
+    const el = document.querySelector(id);
+    if (!el) return;
+    lenis.scrollTo(el, { offset: -40 }); 
+  };
+
+  // Rich Case Study Modals
+  const modalData = {
+    tetris: { 
+      title: "Tetris", 
+      tech: "Python · FastAPI · Redis · Docker · ML", 
+      github: "https://github.com/raashxi/tetris-trading-system",
+      arch: "TETRIS runs 4 Docker Compose microservices: trading_bot_main for orchestration, ML predictions, order management, risk, and retraining; trading_bot_api for 12+ FastAPI endpoints; trading_bot_redis for historical caching; and trading_bot_dashboard for the 6-tab trading dashboard. Signal flow moves from market data to feature engineering, ML ensemble, microstructure filter, risk engine, Kelly sizing, order execution, monitoring, and alerts.",
+      prob: "TETRIS is built for autonomous paper trading on NSE through Zerodha Kite Connect while keeping risk management explicit: Half Kelly position sizing, 1% capital risk per trade, ATR stops with trailing logic, circuit breakers, daily loss limits, and sector and correlation limits.",
+      metrics: [
+        { val: "50", lbl: "Nifty stocks" },
+        { val: "65+", lbl: "engineered features" },
+        { val: "12+", lbl: "FastAPI endpoints" },
+        { val: "4", lbl: "Docker microservices" }
+      ],
+      tags: ["Python 3.11", "FastAPI", "Redis", "Docker Compose", "scikit-learn", "XGBoost", "PyTorch LSTM", "Optuna", "Zerodha Kite", "Chart.js"],
+      timeline: [
+        { step: "01", desc: "Market data collected through Zerodha Kite Connect and cached in Redis" },
+        { step: "02", desc: "65+ technical, microstructure, and market-relative features engineered with lookahead prevention" },
+        { step: "03", desc: "RF, XGBoost, and LSTM ensemble generates intraday and EOD predictions" },
+        { step: "04", desc: "Microstructure filter and risk engine apply Kelly sizing, stops, circuit breakers, and portfolio limits" },
+        { step: "05", desc: "Dashboard, Telegram alerts, and automated PDF reports monitor signals, exits, P&L, and model performance" }
+      ],
+      svg: `
+        <svg class="svg-diagram" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet">
+           <rect x="50" y="80" width="100" height="40" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="100" y="105" fill="var(--muted)" font-family="monospace" font-size="12" text-anchor="middle">KITE_API</text>
+
+           <rect x="250" y="80" width="100" height="40" fill="var(--bg)" stroke="var(--accent)"/>
+           <text x="300" y="105" fill="var(--text-primary)" font-family="monospace" font-size="12" text-anchor="middle">REDIS_CACHE</text>
+
+           <rect x="450" y="40" width="120" height="30" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="510" y="60" fill="var(--muted)" font-family="monospace" font-size="10" text-anchor="middle">XGBOOST</text>
+
+           <rect x="450" y="85" width="120" height="30" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="510" y="105" fill="var(--muted)" font-family="monospace" font-size="10" text-anchor="middle">LSTM</text>
+
+           <rect x="450" y="130" width="120" height="30" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="510" y="150" fill="var(--muted)" font-family="monospace" font-size="10" text-anchor="middle">RANDOM_FOREST</text>
+
+           <rect x="650" y="80" width="100" height="40" fill="var(--bg)" stroke="var(--accent)"/>
+           <text x="700" y="105" fill="var(--text-primary)" font-family="monospace" font-size="12" text-anchor="middle">FASTAPI_API</text>
+
+           <path d="M 150 100 L 250 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 350 100 L 400 100 L 400 55 L 450 55" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 350 100 L 450 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 350 100 L 400 100 L 400 145 L 450 145" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 570 55 L 600 55 L 600 100 L 650 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 570 100 L 650 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 570 145 L 600 145 L 600 100 L 650 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+        </svg>
+      `
+    },
+    friday: { 
+      title: "Friday", 
+      tech: "Mistral-7B · Whisper.cpp · Coqui TTS · ChromaDB · FastAPI · React", 
+      github: "https://github.com/raashxi/Friday",
+      arch: "FRIDAY runs a fully local voice pipeline: microphone input goes to Whisper.cpp base.en, transcripts are processed by Ollama with Mistral-7B-Instruct, ChromaDB provides semantic memory, Coqui TTS speaks through a hand-cloned FRIDAY voice, and FastAPI serves /ask, /brief, /memory, and /status to a React + Vite + Framer Motion dashboard.",
+      prob: "FRIDAY is a privacy-first assistant designed to run entirely on the user's machine with no API keys, subscriptions, or cloud dependency, while still supporting voice interaction, persistent memory, morning briefs, Slack delivery, file organization, and dashboard control.",
+      metrics: [
+        { val: "19.75", lbl: "Mistral tok/s" },
+        { val: "~300ms", lbl: "Whisper STT" },
+        { val: "~800ms", lbl: "TTS latency" },
+        { val: "2,847", lbl: "stored vectors" }
+      ],
+      tags: ["Mistral-7B-Instruct", "Ollama", "Whisper.cpp", "Coqui TTS", "ChromaDB", "FastAPI", "React", "Vite", "Framer Motion", "Docker"],
+      timeline: [
+        { step: "01", desc: "Microphone input is transcribed locally by Whisper.cpp base.en" },
+        { step: "02", desc: "Transcript is processed by Ollama running Mistral-7B-Instruct on Apple M2" },
+        { step: "03", desc: "ChromaDB stores and recalls semantic conversation memory" },
+        { step: "04", desc: "Coqui TTS generates the hand-cloned FRIDAY voice" },
+        { step: "05", desc: "FastAPI and the React dashboard expose brief, memory, status, automation, and visualization workflows" }
+      ],
+      svg: `
+        <svg class="svg-diagram" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet">
+           <rect x="50" y="80" width="100" height="40" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="100" y="105" fill="var(--muted)" font-family="monospace" font-size="12" text-anchor="middle">MIC_INPUT</text>
+
+           <rect x="220" y="80" width="100" height="40" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="270" y="105" fill="var(--text-primary)" font-family="monospace" font-size="12" text-anchor="middle">WHISPER_STT</text>
+
+           <rect x="390" y="80" width="120" height="40" fill="var(--bg)" stroke="var(--accent)"/>
+           <text x="450" y="105" fill="var(--text-primary)" font-family="monospace" font-size="12" text-anchor="middle">MISTRAL_7B</text>
+
+           <rect x="390" y="20" width="120" height="30" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="450" y="40" fill="var(--muted)" font-family="monospace" font-size="10" text-anchor="middle">CHROMADB</text>
+
+           <rect x="580" y="80" width="100" height="40" fill="var(--bg)" stroke="var(--surface)"/>
+           <text x="630" y="105" fill="var(--muted)" font-family="monospace" font-size="12" text-anchor="middle">COQUI_TTS</text>
+
+           <path d="M 150 100 L 220 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 320 100 L 390 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 680 100 L 730 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 450 80 L 450 50" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 460 50 L 460 80" fill="none" stroke="var(--accent)" class="anim-path"/>
+           <path d="M 510 100 L 580 100" fill="none" stroke="var(--accent)" class="anim-path"/>
+        </svg>
+      `
+    }
+  };
+
+  const modalOverlay = document.getElementById('process-modal');
+  function openModal(id) {
+    const data = modalData[id];
+    document.getElementById('modal-process-id').innerText = `[PROCESS_DETAIL: ${id.toUpperCase()}]`;
+    document.getElementById('modal-title').innerText = data.title;
+    document.getElementById('modal-tech').innerText = data.tech;
+    document.getElementById('modal-arch').innerText = data.arch;
+    document.getElementById('modal-prob').innerText = data.prob;
+    
+    const tagsHtml = data.tags.map(t => 
+      `<span style="font-family:var(--font-mono);font-size:9px;color:var(--muted);border:1px solid var(--surface);padding:3px 8px;letter-spacing:0.05em;">${t}</span>`
+    ).join('');
+    document.getElementById('modal-tags').innerHTML = tagsHtml;
+
+    const timelineHtml = data.timeline.map(t => `
+      <div style="display:grid;grid-template-columns:32px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--surface);align-items:start;">
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent);">${t.step}</span>
+        <span style="font-family:var(--font-body);font-size:13px;color:var(--muted);line-height:1.5;">${t.desc}</span>
+      </div>
+    `).join('');
+    document.getElementById('modal-timeline').innerHTML = timelineHtml;
+    
+    const metricsHtml = data.metrics.map(m => `
+      <div class="metric-block">
+        <div class="metric-val">${m.val}</div>
+        <div class="metric-lbl">${m.lbl}</div>
+      </div>
+    `).join('');
+    document.getElementById('modal-metrics').innerHTML = metricsHtml;
+    
+    document.getElementById('modal-svg-container').innerHTML = data.svg;
+    document.getElementById('modal-github').href = data.github;
+    
+    const heroTemplates = {
+      tetris: `
+        <div class="hero-tetris-minimal">
+          <div class="t-line-container">
+            <div class="t-line"></div>
+            <div class="t-node n1"></div>
+            <div class="t-node n2"></div>
+            <div class="t-node n3"></div>
+            <div class="t-node n4"></div>
+            <div class="t-data-packet"></div>
+            <div class="t-data-packet-reverse"></div>
+          </div>
+          <div class="hero-label">TETRIS · QUANTITATIVE TELEMETRY</div>
+          <div class="hero-status-row">
+            <span class="hero-badge" style="color:#27C93F">● LIVE</span>
+            <span class="hero-badge">ORDER ROUTING</span>
+            <span class="hero-badge">NSE_FEED</span>
+          </div>
+        </div>
+      `,
+      friday: `
+        <div class="hero-ai">
+          <div class="hero-scanlines"></div>
+          <div class="ai-rings">
+            <div class="ai-ring" style="--size:120px;--delay:0s"></div>
+            <div class="ai-ring" style="--size:80px;--delay:0.4s"></div>
+            <div class="ai-ring" style="--size:40px;--delay:0.8s"></div>
+            <div class="ai-core"></div>
+          </div>
+          <div class="hero-label">FRIDAY · LOCAL INFERENCE ENGINE</div>
+          <div class="hero-status-row">
+            <span class="hero-badge" style="color:#7B61FF">● ACTIVE</span>
+            <span class="hero-badge">100% LOCAL</span>
+            <span class="hero-badge">ZERO CLOUD</span>
+          </div>
+        </div>
+      `
+    };
+    document.getElementById('modal-hero-area').innerHTML = heroTemplates[id] || '';
+    
+    lastFocus = document.activeElement;
+    modalOverlay.classList.add('active');
+    setTimeout(() => { const first = modalOverlay.querySelector('.modal-close, button, [tabindex]'); if (first) first.focus(); }, 50);
+    lenis.stop();
+    document.querySelector('.modal-content').scrollTop = 0;
+  }
+
+  function closeModal(e, force = false) {
+    if (force || e.target === modalOverlay) {
+      modalOverlay.classList.remove('active');
+      lenis.start();
+      if (lastFocus) lastFocus.focus();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal(e, true);
+    if (modalOverlay.classList.contains('active')) {
+      if (e.key === 'Tab') {
+        const focusable = Array.from(modalOverlay.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'));
+        const first = focusable[0]; const last = focusable[focusable.length - 1];
+        if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+        else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
+      }
+    }
+  });
+
+  function copyEmail() {
+    navigator.clipboard.writeText("atrashid63@gmail.com");
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  // AI Terminal Assistant Logic
+  const termWidget = document.getElementById('ai-terminal-widget');
+  const termOutput = document.getElementById('term-output');
+  const termInput = document.getElementById('term-input');
+  
+  // Terminal Initialization Sequence
+  let termInitialized = false;
+  async function initTerminal() {
+    if(termInitialized) return;
+    termInitialized = true;
+    await printTerm("FRIDAY online. Personal AI assistant for Rashid.", "term-line success");
+    await printTerm("Tell me what you need: GitHub, LinkedIn, CV, projects, skills, contact, or a quick read on Rashid.", "term-line system");
+    await printTerm("I will route you through the right door. Natural language is fine.", "term-line system");
+  }
+
+  window.toggleTerminal = function() {
+    termWidget.classList.toggle('open');
+    if (termWidget.classList.contains('open')) {
+      initTerminal();
+      setTimeout(() => termInput.focus(), 400);
+    }
+  };
+
+  window.openFridayTerminal = function() {
+    termWidget.classList.add('open');
+    initTerminal();
+    setTimeout(() => termInput.focus(), 300);
+  };
+
+  async function printTerm(text, className="term-line") {
+    const el = document.createElement('div');
+    el.className = className;
+    termOutput.appendChild(el);
+    
+    let i = 0;
+    return new Promise(resolve => {
+      const int = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        termOutput.scrollTop = termOutput.scrollHeight;
+        if (i >= text.length) {
+          clearInterval(int);
+          resolve();
+        }
+      }, 10);
+    });
+  }
+
+  termInput.addEventListener('keydown', async (e) => {
+    if (e.key === 'Enter') {
+      const cmd = termInput.value.trim().toLowerCase();
+      termInput.value = '';
+      if (!cmd) return;
+
+      const cmdEl = document.createElement('div');
+      cmdEl.className = 'term-line';
+      cmdEl.innerHTML = `<span class="term-prompt">❯</span> ${cmd}`;
+      termOutput.appendChild(cmdEl);
+      termOutput.scrollTop = termOutput.scrollHeight;
+
+      termInput.disabled = true;
+
+      switch (cmd) {
+        case 'help':
+          await printTerm("Try asking me for a destination:", "term-line system");
+          await printTerm("  show me Rashid's work", "term-line system");
+          await printTerm("  open github / linkedin / x / instagram / cv", "term-line system");
+          await printTerm("  what can Rashid build?", "term-line system");
+          await printTerm("  contact Rashid", "term-line system");
+          await printTerm("  clear", "term-line system");
+          break;
+        case 'about':
+          await printTerm("Rashid builds systems where intelligence meets interface: resilient backends, AI workflows, trading infrastructure, and sharp product surfaces.", "term-line success");
+          break;
+        case 'cv':
+        case 'resume':
+          await printTerm("Routing to Rashid's CV...", "term-line system");
+          window.open('https://drive.google.com/file/d/1v0Hw0EGtG48-a0j1staHu9ezKaoJfuBp/view?usp=sharing', '_blank');
+          break;
+        case 'github':
+          await printTerm("Opening Rashid's build archive on GitHub...", "term-line system");
+          window.open('https://github.com/raashxi/', '_blank');
+          break;
+        case 'linkedin':
+          await printTerm("Opening Rashid's professional signal on LinkedIn...", "term-line system");
+          window.open('https://www.linkedin.com/in/muhammed-rashid-25884721b/', '_blank');
+          break;
+        case 'instagram':
+          await printTerm("Opening Rashid's visual feed on Instagram...", "term-line system");
+          window.open('https://www.instagram.com/raasxhi/', '_blank');
+          break;
+        case 'x':
+        case 'twitter':
+          await printTerm("Opening Rashid's live signal on X...", "term-line system");
+          window.open('https://x.com/x_rassh', '_blank');
+          break;
+        case 'projects':
+          await printTerm("ACTIVE SYSTEMS:", "term-line system");
+          await printTerm("  [01] Tetris - autonomous trading infrastructure", "term-line success");
+          await printTerm("  [02] Friday - Rashid's personal assistant layer", "term-line success");
+          break;
+        case 'skills':
+          await printTerm("CAPABILITY MAP:", "term-line system");
+          await printTerm("  full-stack systems / AI pipelines / data architecture / DevOps / realtime interfaces / finance tech", "term-line success");
+          break;
+        case 'contact':
+        case 'email':
+          await printTerm("Direct channel: atrashid63@gmail.com", "term-line success");
+          break;
+        case 'clear':
+          termOutput.innerHTML = '';
+          break;
+        default:
+          if (cmd.includes('who') || cmd.includes('rashid') || cmd.includes('about')) {
+            await printTerm("Rashid builds systems where intelligence meets interface: AI workflows, trading infrastructure, data systems, and precise product surfaces.", "term-line success");
+          } else if (cmd.includes('profile') || cmd.includes('social')) {
+            await printTerm("Profile routes: GitHub, LinkedIn, X, Instagram, CV. Type any one and I will open it.", "term-line system");
+          } else if (cmd.includes('twitter') || cmd === 'x') {
+            await printTerm("I read that as X. Routing...", "term-line system");
+            window.open('https://x.com/x_rassh', '_blank');
+          } else if (cmd.includes('git')) {
+            await printTerm("I read that as GitHub. Routing...", "term-line system");
+            window.open('https://github.com/raashxi/', '_blank');
+          } else if (cmd.includes('linked')) {
+            await printTerm("I read that as LinkedIn. Routing...", "term-line system");
+            window.open('https://www.linkedin.com/in/muhammed-rashid-25884721b/', '_blank');
+          } else if (cmd.includes('insta')) {
+            await printTerm("I read that as Instagram. Routing...", "term-line system");
+            window.open('https://www.instagram.com/raasxhi/', '_blank');
+          } else if (cmd.includes('cv') || cmd.includes('resume')) {
+            await printTerm("I read that as CV. Routing...", "term-line system");
+            window.open('https://drive.google.com/file/d/1v0Hw0EGtG48-a0j1staHu9ezKaoJfuBp/view?usp=sharing', '_blank');
+          } else if (cmd.includes('project') || cmd.includes('work') || cmd.includes('build')) {
+            await printTerm("Rashid's active systems are Tetris and Friday. Opening the work panel...", "term-line system");
+            scrollToPanel(1);
+          } else if (cmd.includes('skill') || cmd.includes('stack') || cmd.includes('capab')) {
+            await printTerm("Opening the capability matrix...", "term-line system");
+            scrollToPanel(2);
+          } else if (cmd.includes('contact') || cmd.includes('email') || cmd.includes('hire')) {
+            await printTerm("Opening the contact channel...", "term-line system");
+            scrollToSection('#section-contact');
+          } else {
+            await printTerm(`I don't have that route indexed yet: ${cmd}`, "term-line error");
+            await printTerm("Try: github, linkedin, cv, work, skills, contact, or ask what Rashid builds.", "term-line system");
+          }
+      }
+      termInput.disabled = false;
+      termInput.focus();
+    }
+  });
+
+  document.querySelectorAll('[role="button"]').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+
+  // Enhanced ambient canvas, title magnetism, reveal details, and live status accents
+  if (isDesktop) {
+    const titleEl = document.querySelector('h1.title-massive');
+    const magLetters = titleEl ? titleEl.querySelectorAll('.mag-letter') : [];
+    if (titleEl && magLetters.length) {
+      titleEl.addEventListener('mousemove', (e) => {
+        magLetters.forEach(letter => {
+          const rect = letter.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = cx - e.clientX;
+          const dy = cy - e.clientY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            const strength = Math.max(0, (120 - dist) / 120) * 18;
+            const angle = Math.atan2(dy, dx);
+            letter.style.transform = `translateX(${Math.cos(angle) * strength}px) translateY(${Math.sin(angle) * strength}px)`;
+            letter.style.color = dist < 60 ? 'var(--accent)' : 'inherit';
+          } else {
+            letter.style.transform = 'translateX(0) translateY(0)';
+            letter.style.color = 'inherit';
+          }
+        });
+      });
+      titleEl.addEventListener('mouseleave', () => {
+        magLetters.forEach(letter => {
+          letter.style.transform = 'translateX(0) translateY(0)';
+          letter.style.color = 'inherit';
+        });
+      });
+    }
+  }
+
+  const pullQuote = document.querySelector('.pull-quote');
+  if (pullQuote) {
+    pullQuote.style.opacity = '1';
+    pullQuote.style.visibility = 'visible';
+    const words = pullQuote.innerText.split(' ');
+    pullQuote.innerHTML = words.map(word => `<span style="display:inline-block; will-change:transform; margin-right:0.25em; opacity:1;">${word}</span>`).join('');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(pullQuote.querySelectorAll('span'),
+        { opacity: 0, y: 20, filter: 'blur(4px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out', stagger: 0.05, scrollTrigger: { trigger: pullQuote, start: 'top 85%', once: true } }
+      );
+    }
+  }
+
+  const signalsBox = document.querySelector('.signals-box');
+  let signalsTyped = false;
+  if (signalsBox) {
+    const signalVals = signalsBox.querySelectorAll('.signal-val');
+    signalVals.forEach(val => { val.dataset.original = val.textContent; val.textContent = ''; });
+    const signalObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || signalsTyped) return;
+        signalsTyped = true;
+        signalVals.forEach((val, rowIndex) => {
+          const original = val.dataset.original;
+          setTimeout(() => {
+            let index = 0;
+            const interval = setInterval(() => {
+              val.textContent = original.slice(0, index + 1);
+              index++;
+              if (index >= original.length) clearInterval(interval);
+            }, 18);
+          }, rowIndex * 300);
+        });
+        signalObserver.disconnect();
+      });
+    }, { threshold: 0.35 });
+    signalObserver.observe(signalsBox);
+  }
+
+  const idleMessages = [
+    ">> Friday is listening", ">> route: profiles ready", ">> ask for github / cv",
+    ">> Rashid signal active", ">> contact channel armed", ">> projects indexed",
+    ">> skills matrix online", ">> say what you need", ">> concierge mode"
+  ];
+  const idleFeed = document.getElementById('term-idle-feed');
+  if (idleFeed) {
+    let idleIndex = 0;
+    idleFeed.textContent = idleMessages[idleIndex];
+    setInterval(() => {
+      idleFeed.style.opacity = '0';
+      setTimeout(() => {
+        idleIndex = (idleIndex + 1) % idleMessages.length;
+        idleFeed.textContent = idleMessages[idleIndex];
+        if (!document.getElementById('ai-terminal-widget').classList.contains('open')) idleFeed.style.opacity = '1';
+      }, 250);
+    }, 2000);
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ambientCanvas = document.getElementById('ambient-canvas');
+    const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+    const signalMouse = { x: 0.5, y: 0.5, active: false };
+    const signalEvents = [];
+    const quietStars = [];
+    let signalTime = 0;
+    let nextSignalAt = 0;
+    let nextScanAt = 0;
+    let nextBurstAt = 0;
+    let nextConstellationAt = 0;
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function resizeAmbientCanvas() {
+      if (!ambientCanvas || !ambientCtx) return;
+      ambientCanvas.width = window.innerWidth * window.devicePixelRatio;
+      ambientCanvas.height = window.innerHeight * window.devicePixelRatio;
+      ambientCtx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      quietStars.length = 0;
+      const starCount = Math.round(Math.min(42, Math.max(18, window.innerWidth / 42)));
+      for (let i = 0; i < starCount; i++) {
+        quietStars.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: rand(0.35, 0.9),
+          phase: rand(0, Math.PI * 2),
+          life: rand(0.15, 0.55)
+        });
+      }
+    }
+
+    function scheduleInitialSignals() {
+      nextSignalAt = signalTime + rand(120, 260);
+      nextScanAt = signalTime + rand(180, 420);
+      nextBurstAt = signalTime + rand(240, 520);
+      nextConstellationAt = signalTime + rand(300, 680);
+    }
+
+    function addLightTrail() {
+      const fromLeft = Math.random() > 0.5;
+      const y = rand(window.innerHeight * 0.12, window.innerHeight * 0.82);
+      const drift = rand(-90, 90);
+      signalEvents.push({
+        type: 'trail',
+        age: 0,
+        life: rand(130, 230),
+        x1: fromLeft ? -160 : window.innerWidth + 160,
+        y1: y,
+        x2: fromLeft ? window.innerWidth + 180 : -180,
+        y2: y + drift,
+        width: rand(0.45, 1.2),
+        alpha: rand(0.10, 0.24)
+      });
+      nextSignalAt = signalTime + rand(260, 620);
+    }
+
+    function addScanLine() {
+      signalEvents.push({
+        type: 'scan',
+        age: 0,
+        life: rand(90, 150),
+        y: rand(window.innerHeight * 0.18, window.innerHeight * 0.78),
+        height: rand(28, 80),
+        alpha: rand(0.025, 0.055)
+      });
+      nextScanAt = signalTime + rand(360, 780);
+    }
+
+    function addDataBurst() {
+      const x = rand(window.innerWidth * 0.15, window.innerWidth * 0.85);
+      const y = rand(window.innerHeight * 0.15, window.innerHeight * 0.8);
+      signalEvents.push({
+        type: 'burst',
+        age: 0,
+        life: rand(55, 95),
+        x,
+        y,
+        bits: Array.from({ length: Math.floor(rand(5, 12)) }, () => ({
+          dx: rand(-34, 34),
+          dy: rand(-22, 22),
+          w: rand(3, 14),
+          delay: rand(0, 22)
+        }))
+      });
+      nextBurstAt = signalTime + rand(420, 900);
+    }
+
+    function addConstellation() {
+      const cx = rand(window.innerWidth * 0.18, window.innerWidth * 0.82);
+      const cy = rand(window.innerHeight * 0.16, window.innerHeight * 0.72);
+      const nodes = Array.from({ length: Math.floor(rand(3, 6)) }, () => ({
+        x: cx + rand(-95, 95),
+        y: cy + rand(-58, 58),
+        r: rand(0.7, 1.5)
+      }));
+      signalEvents.push({ type: 'constellation', age: 0, life: rand(120, 210), nodes });
+      nextConstellationAt = signalTime + rand(560, 1100);
+    }
+
+    function drawHorizon() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mx = signalMouse.active ? signalMouse.x : 0.5;
+      const my = signalMouse.active ? signalMouse.y : 0.5;
+      const y = h * (0.68 + (my - 0.5) * 0.08);
+      const gradient = ambientCtx.createRadialGradient(w * mx, y, 0, w * mx, y, Math.max(w, h) * 0.72);
+      gradient.addColorStop(0, 'rgba(123,97,255,0.075)');
+      gradient.addColorStop(0.28, 'rgba(123,97,255,0.026)');
+      gradient.addColorStop(1, 'rgba(123,97,255,0)');
+      ambientCtx.fillStyle = gradient;
+      ambientCtx.fillRect(0, 0, w, h);
+    }
+
+    function drawQuietField() {
+      quietStars.forEach(star => {
+        const alpha = star.life + Math.sin(signalTime * 0.008 + star.phase) * 0.08;
+        ambientCtx.fillStyle = `rgba(232,232,240,${Math.max(0.04, alpha) * 0.18})`;
+        ambientCtx.beginPath();
+        ambientCtx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+      });
+    }
+
+    function drawTrail(event, ease) {
+      const head = Math.min(1, ease * 1.16);
+      const tail = Math.max(0, head - 0.22);
+      const hx = event.x1 + (event.x2 - event.x1) * head;
+      const hy = event.y1 + (event.y2 - event.y1) * head;
+      const tx = event.x1 + (event.x2 - event.x1) * tail;
+      const ty = event.y1 + (event.y2 - event.y1) * tail;
+      const gradient = ambientCtx.createLinearGradient(tx, ty, hx, hy);
+      gradient.addColorStop(0, 'rgba(123,97,255,0)');
+      gradient.addColorStop(0.65, `rgba(123,97,255,${event.alpha * (1 - ease * 0.35)})`);
+      gradient.addColorStop(1, `rgba(232,232,240,${event.alpha * 0.75})`);
+      ambientCtx.strokeStyle = gradient;
+      ambientCtx.lineWidth = event.width;
+      ambientCtx.beginPath();
+      ambientCtx.moveTo(tx, ty);
+      ambientCtx.lineTo(hx, hy);
+      ambientCtx.stroke();
+    }
+
+    function drawScan(event, fade) {
+      const y = event.y + Math.sin(signalTime * 0.012) * 8;
+      const gradient = ambientCtx.createLinearGradient(0, y - event.height, 0, y + event.height);
+      gradient.addColorStop(0, 'rgba(123,97,255,0)');
+      gradient.addColorStop(0.5, `rgba(123,97,255,${event.alpha * fade})`);
+      gradient.addColorStop(1, 'rgba(123,97,255,0)');
+      ambientCtx.fillStyle = gradient;
+      ambientCtx.fillRect(0, y - event.height, window.innerWidth, event.height * 2);
+      ambientCtx.strokeStyle = `rgba(232,232,240,${0.045 * fade})`;
+      ambientCtx.lineWidth = 0.5;
+      ambientCtx.beginPath();
+      ambientCtx.moveTo(0, y);
+      ambientCtx.lineTo(window.innerWidth, y + rand(-0.2, 0.2));
+      ambientCtx.stroke();
+    }
+
+    function drawBurst(event, fade) {
+      event.bits.forEach(bit => {
+        if (event.age < bit.delay) return;
+        const local = Math.min(1, (event.age - bit.delay) / (event.life - bit.delay));
+        ambientCtx.fillStyle = `rgba(123,97,255,${0.18 * fade * (1 - local * 0.4)})`;
+        ambientCtx.fillRect(event.x + bit.dx, event.y + bit.dy - local * 8, bit.w, 1);
+      });
+      ambientCtx.fillStyle = `rgba(232,232,240,${0.11 * fade})`;
+      ambientCtx.fillRect(event.x - 1, event.y - 1, 2, 2);
+    }
+
+    function drawConstellation(event, fade) {
+      ambientCtx.lineWidth = 0.5;
+      for (let i = 0; i < event.nodes.length - 1; i++) {
+        const a = event.nodes[i];
+        const b = event.nodes[i + 1];
+        ambientCtx.strokeStyle = `rgba(123,97,255,${0.12 * fade})`;
+        ambientCtx.beginPath();
+        ambientCtx.moveTo(a.x, a.y);
+        ambientCtx.lineTo(b.x, b.y);
+        ambientCtx.stroke();
+      }
+      event.nodes.forEach(node => {
+        ambientCtx.fillStyle = `rgba(232,232,240,${0.22 * fade})`;
+        ambientCtx.beginPath();
+        ambientCtx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+      });
+    }
+
+    function drawAmbientCanvas() {
+      if (!ambientCanvas || !ambientCtx) return;
+      signalTime += 1;
+      ambientCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ambientCtx.save();
+      ambientCtx.globalCompositeOperation = 'lighter';
+      ambientCtx.lineCap = 'round';
+
+      drawHorizon();
+      drawQuietField();
+
+      if (signalTime > nextSignalAt) addLightTrail();
+      if (signalTime > nextScanAt) addScanLine();
+      if (signalTime > nextBurstAt) addDataBurst();
+      if (signalTime > nextConstellationAt) addConstellation();
+
+      for (let i = signalEvents.length - 1; i >= 0; i--) {
+        const event = signalEvents[i];
+        event.age += 1;
+        const t = Math.min(1, event.age / event.life);
+        const fade = Math.sin(t * Math.PI);
+        const ease = 1 - Math.pow(1 - t, 3);
+        if (event.type === 'trail') drawTrail(event, ease);
+        if (event.type === 'scan') drawScan(event, fade);
+        if (event.type === 'burst') drawBurst(event, fade);
+        if (event.type === 'constellation') drawConstellation(event, fade);
+        if (event.age >= event.life) signalEvents.splice(i, 1);
+      }
+
+      ambientCtx.restore();
+    }
+
+    if (ambientCanvas && ambientCtx) {
+      resizeAmbientCanvas();
+      scheduleInitialSignals();
+      document.addEventListener('mousemove', (e) => {
+        signalMouse.x = e.clientX / window.innerWidth;
+        signalMouse.y = e.clientY / window.innerHeight;
+        signalMouse.active = true;
+      });
+      window.addEventListener('resize', () => { resizeAmbientCanvas(); scheduleInitialSignals(); });
+      gsap.ticker.add(drawAmbientCanvas);
+    }
+  }
+
+</script>
+</body>
+</html>
